@@ -98,6 +98,68 @@ AB1-1/
 - 에러: https://smz7093-web.github.io/AB1-1/?demo=error#projects
 - 빈 상태: https://smz7093-web.github.io/AB1-1/?demo=empty#projects
 
+## 보너스 과제
+
+보너스 4개 중 3개를 구현했습니다.
+
+| 보너스 과제 | 결과 | 확인 방법 |
+| --- | --- | --- |
+| 프로젝트 필터링 | 완료 | Projects의 언어 버튼 클릭 (예: Python → 6개) |
+| 타이핑 효과 | 완료 | 첫 화면 Hero의 두 번째 줄 |
+| 시스템 다크 모드 감지 | 완료 | 사이트에서 테마를 고른 적이 없는 상태로 OS 다크 모드를 켜고 끄기 |
+| 폼 실제 전송 (Formspree/EmailJS) | 하지 않음 | 외부 서비스 가입이 필요해 제외. 성공 메시지에 "실제로 전송되지 않는다"고 안내 |
+
+### 1. 프로젝트 필터링 (`array.filter()`)
+
+- 저장소를 불러오면 `reduce`로 언어별 개수를 세고, 많이 쓴 언어 순으로 버튼을 만듭니다(`renderFilters`). 버튼에는 개수가 함께 표시됩니다(예: 전체 14, Python 6).
+- 버튼을 누르면 `setProjectState({ filter })`로 상태만 바꾸고, `renderProjects()`가 아래처럼 다시 그립니다.
+
+```js
+const visibleRepos = repos.filter(
+  ({ language }) => filter === '전체' || (language || NO_LANGUAGE) === filter
+);
+repoGrid.innerHTML = visibleRepos.map(createRepoCard).join('');
+```
+
+- 필터 버튼은 JS가 나중에 만드는 요소라, 부모 `.repo-filters`에 이벤트를 한 번만 걸고 `event.target.closest('.filter-button')`으로 누른 버튼을 찾습니다(이벤트 위임).
+- 선택된 버튼은 `aria-pressed="true"`와 강조 색으로 표시되고, 필터를 바꿔도 최근 작업 순서는 그대로 유지됩니다.
+
+### 2. 타이핑 효과
+
+- Hero에서 세 문장을 한 글자씩 쓰고 지우기를 반복합니다: "빈집을 숙소로 고칩니다." → "공사비를 숫자로 계산합니다." → "그 과정을 웹으로 만듭니다."
+- `setTimeout`으로 한 글자씩 진행합니다. 쓰기 110ms, 지우기 45ms, 다 쓴 뒤 1.8초 멈춤입니다.
+- 상태는 `phraseIndex`(몇 번째 문장), `charIndex`(몇 글자), `isDeleting`(쓰는 중/지우는 중) 세 개이고, 매 순간 `phrase.slice(0, charIndex)`를 `textContent`로 넣습니다.
+- 접근성:
+  - 기기에서 "동작 줄이기"(`prefers-reduced-motion`)를 켜면 움직이지 않고 첫 문장만 보여줍니다.
+  - 글자가 바뀔 때마다 화면 읽기 프로그램이 읽지 않도록 움직이는 줄은 `aria-hidden` 처리하고, 전체 문장을 숨김 텍스트(`sr-only`)로 한 번만 제공합니다.
+
+### 3. 시스템 다크 모드 감지 (`prefers-color-scheme`)
+
+- 테마를 정하는 우선순위: **사용자가 직접 고른 값(localStorage) → 시스템 설정**.
+
+```js
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+const themeState = {
+  theme: localStorage.getItem(CONFIG.themeStorageKey) || (systemDark.matches ? 'dark' : 'light'),
+};
+```
+
+- 사이트를 켜 둔 채 OS 설정을 바꿔도 `change` 이벤트로 바로 따라갑니다. 단, 사용자가 버튼으로 직접 고른 적이 있으면 그 선택을 존중해 바꾸지 않습니다.
+
+```js
+systemDark.addEventListener('change', (event) => {
+  if (!localStorage.getItem(CONFIG.themeStorageKey)) {
+    setTheme(event.matches ? 'dark' : 'light', { save: false });
+  }
+});
+```
+
+### 4. 폼 실제 전송 (구현하지 않음)
+
+- Formspree나 EmailJS는 외부 서비스 가입과 키 발급이 필요해 이번 과제에서는 제외했습니다.
+- 대신 유효성 검사와 성공 메시지까지는 모두 동작하며, 성공 메시지에 "이 폼은 실제로 전송되지 않으니 이메일이나 전화로 연락해 달라"고 안내합니다.
+- 연결한다면 `submit` 처리에서 검사를 통과한 뒤 `fetch('https://formspree.io/f/<폼 ID>', { method: 'POST', body: new FormData(form) })`로 보내고, 보내는 중·성공·실패를 기존 `formState`에 상태로 추가하면 됩니다.
+
 ## 설계 설명
 
 ### 1. 시맨틱 태그를 쓴 이유와 구조 기준
