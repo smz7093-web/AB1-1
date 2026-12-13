@@ -54,8 +54,8 @@ AB1-1/
 | About | 자기소개, 온기로 로고 이미지, 지역·역할·관심사 |
 | Skills | 화면 / 서버·인프라 / AI / 데이터·협업 4개 카드 |
 | Projects | 대표 프로젝트 온기로 소개 + GitHub API 저장소 카드 + 언어 필터 |
-| Contact | 전화·이메일·인스타그램·웹사이트(onkiro.kr), 문의 폼 (유효성 검사) |
-| Footer | 저작권, GitHub·Instagram·onkiro.kr·Email 링크 |
+| Contact | 전화·이메일·인스타그램·웹사이트(onkiro.kr)·블로그, 문의 폼 (유효성 검사) |
+| Footer | 저작권, GitHub·Instagram·onkiro.kr·Blog·Email 링크 |
 
 ## 기능과 기준값
 
