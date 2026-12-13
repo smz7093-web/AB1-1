@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="빈집 재생 서비스 온기로를 만든 장상민의 포트폴리오입니다.">
+  <meta name="color-scheme" content="light dark">
+  <title>장상민 | 빈집을 숫자로 판단하게 만드는 사람</title>
+  <link rel="icon" href="images/onkiro-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a class="nav__logo" href="#hero">
+        <img src="images/onkiro-logo.png" alt="" width="32" height="35">
+        <span>장상민</span>
+      </a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#about">소개</a></li>
+        <li><a class="nav__link" href="#skills">기술</a></li>
+        <li><a class="nav__link" href="#projects">프로젝트</a></li>
+        <li><a class="nav__link" href="#contact">연락하기</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M1.5 12h3M19.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        </button>
+        <button class="icon-button nav__toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="eyebrow">빈집 재생 서비스 온기로 · 대표 &amp; 개발자</p>
+        <h1 class="hero__title" id="hero-title">
+          안녕하세요, 장상민입니다.
+          <span class="hero__typing-line">
+            <span class="sr-only">빈집을 숙소로 고치고, 공사비를 숫자로 계산하고, 그 과정을 웹으로 만듭니다.</span>
+            <span class="hero__typing" aria-hidden="true"></span><span class="hero__cursor" aria-hidden="true"></span>
+          </span>
+        </h1>
+        <p class="hero__lead">
+          충남 홍성에서 방치된 빈집을 고쳐 숙소로 운영하고, 주소와 사진만으로 공사비와 운영 수익을
+          계산해 주는 웹 서비스 <strong>온기로</strong>를 만들고 있습니다.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#projects">프로젝트 보기</a>
+          <a class="button button--ghost" href="#contact">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <figure class="about__figure reveal">
+          <img class="about__image" src="images/onkiro-logo.png" alt="장상민이 만든 빈집 재생 브랜드 온기로의 로고: 길 끝에 놓인 따뜻한 집" width="480" height="523">
+          <figcaption>온기로(ONKIRO) — 빈집으로 가는 따뜻한 길</figcaption>
+        </figure>
+        <div class="about__body reveal">
+          <h2 class="section__title" id="about-title">소개</h2>
+          <p>
+            저는 빈집을 <strong>숫자로 판단할 수 있게</strong> 만드는 일을 합니다. 귀촌을 꿈꾸는 사람도, 집을 물려받은
+            사람도 "이 집, 고쳐서 쓸 수 있을까?"라는 질문 앞에서 몇 주씩 현장을 오가야 했습니다.
+          </p>
+          <p>
+            그래서 홍성에서 직접 빈집을 고쳐 숙소 1호점을 열었고, 그 과정에서 쌓인 공사비와 운영 실적을
+            바탕으로 판단을 몇 분으로 줄이는 웹 서비스를 만들었습니다. 현장 일과 코드를 함께 다루는 것이
+            저의 가장 큰 강점입니다.
+          </p>
+          <dl class="about__facts">
+            <div>
+              <dt>지역</dt>
+              <dd>충남 홍성</dd>
+            </div>
+            <div>
+              <dt>역할</dt>
+              <dd>온기로 대표 · 팀장(PM)</dd>
+            </div>
+            <div>
+              <dt>관심사</dt>
+              <dd>로컬 비즈니스, 공공데이터, AI 서비스</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="skills-title">기술</h2>
+        <p class="section__lead reveal">온기로를 기획부터 배포까지 혼자 끌고 가며 실제로 써 본 기술들입니다.</p>
+        <div class="skills">
+          <article class="skill-card reveal">
+            <h3>화면</h3>
+            <ul class="tag-list">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Next.js</li><li>반응형 웹</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3>서버 · 인프라</h3>
+            <ul class="tag-list">
+              <li>Firebase Auth</li><li>Cloud Firestore</li><li>Cloud Functions</li><li>App Hosting</li><li>보안 규칙</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3>AI</h3>
+            <ul class="tag-list">
+              <li>Claude API</li><li>멀티모달 사진 분석</li><li>RAG</li><li>이미지 생성</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3>데이터 · 협업</h3>
+            <ul class="tag-list">
+              <li>Python</li><li>공공데이터 API</li><li>Vitest</li><li>Git · GitHub</li><li>서비스 기획</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="projects-title">프로젝트</h2>
+
+        <article class="featured reveal" aria-labelledby="featured-title">
+          <div class="featured__media">
+            <img src="images/onkiro-home.jpg" alt="온기로 서비스 첫 화면: '빈집을 발견한 순간부터 첫 손님을 맞는 날까지' 문구와 홍성 1호점 실내 사진" width="1200" height="675" loading="lazy">
+          </div>
+          <div class="featured__body">
+            <p class="eyebrow">대표 프로젝트 · 운영 중</p>
+            <h3 class="featured__title" id="featured-title">온기로 — AI 빈집 재생 시뮬레이터</h3>
+            <p>
+              주소 한 줄과 사진으로 농촌 빈집의 공정별 공사비와 숙소 운영 수익을 근거와 함께 계산하고,
+              현장진단·리모델링·위탁 운영 상담으로 연결하는 웹 서비스입니다.
+            </p>
+            <ul class="featured__points">
+              <li>도로명주소·건축물대장·토지·관광 공공 API로 집 정보 자동 조회</li>
+              <li>부위별 사진을 AI가 분석해 상태 체크리스트 제안</li>
+              <li>마감 등급별 견적과 리모델링 후 가상 이미지</li>
+              <li>보수·기준·낙관 3안의 수익 시뮬레이션과 PDF 리포트</li>
+            </ul>
+            <ul class="tag-list tag-list--small">
+              <li>Next.js</li><li>TypeScript</li><li>Firebase</li><li>Claude API</li>
+            </ul>
+            <div class="featured__links">
+              <a class="button button--primary" href="https://onkiro.kr" target="_blank" rel="noopener">서비스 방문</a>
+              <a class="button button--ghost" href="https://github.com/smz7093-web/onkiro" target="_blank" rel="noopener">코드 보기</a>
+            </div>
+          </div>
+          <figure class="featured__extra">
+            <img src="images/onkiro-estimate.jpg" alt="온기로 견적 화면: 실내 마감 하·중·상 등급별 공사비 카드와 리모델링 전후 AI 가상 이미지" width="1200" height="1068" loading="lazy">
+            <figcaption>마감 등급별 견적과 리모델링 후 모습 미리보기</figcaption>
+          </figure>
+        </article>
+
+        <div class="repos">
+          <div class="repos__header">
+            <h3 class="repos__title">GitHub 저장소</h3>
+            <p class="repos__desc">GitHub API로 <a href="https://github.com/smz7093-web" target="_blank" rel="noopener">smz7093-web</a> 계정의 공개 저장소를 불러옵니다.</p>
+          </div>
+          <div class="repo-filters" role="group" aria-label="언어별 필터"></div>
+          <div class="repo-status" aria-live="polite"></div>
+          <div class="repo-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="contact__info reveal">
+          <h2 class="section__title" id="contact-title">연락하기</h2>
+          <p>빈집, 로컬 숙소, 웹 서비스 협업 모두 편하게 연락 주세요.</p>
+          <ul class="contact__list">
+            <li>
+              <span class="contact__label">전화</span>
+              <a href="tel:+821027613187">010-2761-3187</a>
+            </li>
+            <li>
+              <span class="contact__label">이메일</span>
+              <a href="mailto:smz7093@hanmail.net">smz7093@hanmail.net</a>
+            </li>
+            <li>
+              <span class="contact__label">인스타그램</span>
+              <a href="https://www.instagram.com/onkiro_stay/" target="_blank" rel="noopener">@onkiro_stay</a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" novalidate>
+          <div class="form-field">
+            <label for="name">이름</label>
+            <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+            <p class="form-error" id="name-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="email">이메일</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+            <p class="form-error" id="email-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+            <p class="form-error" id="message-error"></p>
+          </div>
+          <button class="button button--primary contact-form__submit" type="submit">보내기</button>
+          <p class="form-success" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; <span class="current-year">2026</span> 장상민. All rights reserved.</p>
+      <ul class="social-links">
+        <li><a href="https://github.com/smz7093-web" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.instagram.com/onkiro_stay/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://onkiro.kr" target="_blank" rel="noopener">onkiro.kr</a></li>
+        <li><a href="mailto:smz7093@hanmail.net">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="scroll-top" type="button" aria-label="맨 위로 이동">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</body>
+</html>
