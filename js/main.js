@@ -11,7 +11,7 @@ const CONFIG = {
   scrollTopThreshold: 300, // 이 값(px) 이상 스크롤하면 '맨 위로' 버튼 표시
   revealThreshold: 0.2, // 요소가 20% 보이면 등장 애니메이션
   themeStorageKey: 'portfolio-theme',
-  repoCacheKey: 'portfolio-repos',
+  repoCacheKey: 'portfolio-repos-v2', // 정렬 기준이 바뀌어 이전 캐시를 쓰지 않도록 키를 올림
   repoCacheMinutes: 10, // 레이트 리밋(시간당 60회)을 아끼기 위한 세션 캐시
 };
 
@@ -272,7 +272,7 @@ const formatDate = (isoString) =>
   );
 
 // 저장소 객체 하나 → 카드 HTML (구조분해 할당 + 템플릿 리터럴)
-const createRepoCard = ({ name, description, htmlUrl, homepage, language, stars, forks, updatedAt }) => {
+const createRepoCard = ({ name, description, htmlUrl, homepage, language, stars, forks, pushedAt }) => {
   const langClass = `lang-${(language || 'none').toLowerCase().replace(/[^a-z0-9]/g, '')}`;
   return `
     <article class="repo-card">
@@ -284,7 +284,7 @@ const createRepoCard = ({ name, description, htmlUrl, homepage, language, stars,
         <li class="repo-card__lang ${langClass}">${escapeHtml(language || NO_LANGUAGE)}</li>
         <li><span aria-hidden="true">★</span> <span class="sr-only">스타</span>${stars}</li>
         <li><span aria-hidden="true">⑂</span> <span class="sr-only">포크</span>${forks}</li>
-        <li>${formatDate(updatedAt)} 업데이트</li>
+        <li>${formatDate(pushedAt)} 작업</li>
       </ul>
       ${homepage ? `<a class="repo-card__home" href="${escapeHtml(homepage)}" target="_blank" rel="noopener">사이트 보기 →</a>` : ''}
     </article>
@@ -370,9 +370,12 @@ const toRepo = ({
   language,
   stargazers_count: stars,
   forks_count: forks,
-  updated_at: updatedAt,
+  pushed_at: pushedAt, // 마지막으로 코드를 올린(push) 시각
   fork,
-}) => ({ name, description, htmlUrl, homepage, language, stars, forks, updatedAt, fork });
+}) => ({ name, description, htmlUrl, homepage, language, stars, forks, pushedAt, fork });
+
+// 최근에 작업한(push한) 저장소가 앞에 오도록 정렬 (원본 배열은 그대로 둔다)
+const byRecentWork = (a, b) => new Date(b.pushedAt) - new Date(a.pushedAt);
 
 const readCache = () => {
   try {
@@ -410,7 +413,7 @@ const fetchRepos = async ({ useCache = true } = {}) => {
     if (demoMode === 'error') throw new Error('데모 모드: 일부러 만든 오류입니다.');
 
     const response = await fetch(
-      `https://api.github.com/users/${CONFIG.githubUser}/repos?sort=updated&per_page=100`,
+      `https://api.github.com/users/${CONFIG.githubUser}/repos?sort=pushed&per_page=100`,
       { headers: { Accept: 'application/vnd.github+json' } }
     );
 
@@ -427,7 +430,10 @@ const fetchRepos = async ({ useCache = true } = {}) => {
     }
 
     const data = await response.json();
-    const repos = data.map(toRepo).filter(({ fork }) => !fork); // 포크한 저장소는 제외
+    const repos = data
+      .map(toRepo)
+      .filter(({ fork }) => !fork) // 포크한 저장소는 제외
+      .sort(byRecentWork);
     writeCache(repos);
 
     setProjectState({ status: repos.length ? 'success' : 'empty', repos, filter: '전체' });

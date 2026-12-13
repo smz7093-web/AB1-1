@@ -81,8 +81,8 @@ AB1-1/
 
 ## GitHub API 연동
 
-- 엔드포인트: `https://api.github.com/users/smz7093-web/repos?sort=updated&per_page=100`
-- 포크한 저장소는 제외하고, 최근 업데이트 순으로 보여줍니다.
+- 엔드포인트: `https://api.github.com/users/smz7093-web/repos?sort=pushed&per_page=100`
+- 포크한 저장소는 제외하고, 최근에 작업한(코드를 push한) 순서로 보여줍니다. 카드의 날짜도 마지막 작업일(`pushed_at`)입니다.
 - 인증 없는 요청은 시간당 60회로 제한되므로, 결과를 `sessionStorage`에 **10분** 동안 저장해 새로고침마다 다시 요청하지 않습니다. "다시 시도" 버튼은 저장값을 무시하고 새로 요청합니다.
 
 | 상태 | 화면 |
