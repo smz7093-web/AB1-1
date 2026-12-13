@@ -135,8 +135,18 @@ const scrollState = { isScrolled: false, showTopButton: false };
 
 const renderScroll = () => {
   const { isScrolled, showTopButton } = scrollState;
-  header.classList.toggle('is-scrolled', isScrolled);
-  scrollTopButton.classList.toggle('is-visible', showTopButton);
+
+  if (isScrolled) {
+    header.classList.add('is-scrolled');
+  } else {
+    header.classList.remove('is-scrolled');
+  }
+
+  if (showTopButton) {
+    scrollTopButton.classList.add('is-visible');
+  } else {
+    scrollTopButton.classList.remove('is-visible');
+  }
 };
 
 const handleScroll = () => {
