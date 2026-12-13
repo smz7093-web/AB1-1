@@ -16,6 +16,10 @@
 
 ![GitHub 저장소 카드 목록과 언어별 필터 버튼](screenshots/desktop-projects.jpg)
 
+**Contact: 연락처(전화·이메일·인스타그램·웹사이트·블로그)와 문의 폼**
+
+![연락처 다섯 칸과 이름·이메일·메시지 문의 폼](screenshots/desktop-contact.jpg)
+
 **모바일 (라이트): Hero / 햄버거 메뉴 열림 / Projects**
 
 ![모바일 라이트 모드 화면 세 개](screenshots/mobile-light.png)
